@@ -25,14 +25,14 @@ abstract class Query implements QueryInterface
 
     public function toSql(): string|array
     {
-        return $this->toQueryWithParams()->toSql($this->dialect);
+        return $this->toStatement()->toSql($this->dialect);
     }
 
     public function execute(bool $emulatePrepare = false): mixed
     {
-        $queryWithParams = $this->toQueryWithParams();
+        $statement = $this->toStatement();
 
-        return $this->database->queryWithParams($queryWithParams, $emulatePrepare);
+        return $this->database->statement($statement, $emulatePrepare);
     }
 
     public static function alias(string|array|Sql $identifier, string $alias): Alias
