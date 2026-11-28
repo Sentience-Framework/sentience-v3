@@ -27,7 +27,7 @@ Driver::SQLSRV = 'sqlsrv';
 DatabaseInterface->exec(string $query): void
 DatabaseInterface->query(string $query): \Sentience\Database\Results\ResultInterface
 DatabaseInterface->prepared(string $query, array $params, bool $emulatePrepare): \Sentience\Database\Results\ResultInterface
-DatabaseInterface->queryWithParams(\Sentience\Database\Queries\Objects\QueryWithParams $queryWithParams, bool $emulatePrepare): \Sentience\Database\Results\ResultInterface
+DatabaseInterface->statement(\Sentience\Database\Queries\Objects\Statement $statement, bool $emulatePrepare): \Sentience\Database\Results\ResultInterface
 DatabaseInterface->beginTransaction(?string $name): void
 DatabaseInterface->commitTransaction(bool $releaseSavepoints, ?string $name): void
 DatabaseInterface->rollbackTransaction(bool $releaseSavepoints, ?string $name): void

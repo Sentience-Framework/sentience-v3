@@ -4,7 +4,7 @@ namespace Sentience\ORM\Database;
 
 use Closure;
 use Sentience\Database\Database;
-use Sentience\Database\Queries\Objects\QueryWithParams;
+use Sentience\Database\Queries\Objects\Statement;
 use Sentience\Database\Results\ResultInterface;
 use Sentience\Helpers\Arrays;
 use Sentience\ORM\Database\Queries\AlterModelQuery;
@@ -41,18 +41,18 @@ class DB extends Database
         return $cache;
     }
 
-    public function queryWithParams(QueryWithParams $queryWithParams, bool $emulatePrepare = false): ResultInterface
+    public function statement(Statement $statement, bool $emulatePrepare = false): ResultInterface
     {
         if (!$this->cache) {
-            return parent::queryWithParams($queryWithParams, $emulatePrepare);
+            return parent::statement($statement, $emulatePrepare);
         }
 
-        $cache = $this->retrieveCache($queryWithParams);
+        $cache = $this->retrieveCache($statement);
 
         if (!$cache) {
             return $this->storeCache(
-                $queryWithParams,
-                parent::queryWithParams($queryWithParams, $emulatePrepare)
+                $statement,
+                parent::statement($statement, $emulatePrepare)
             );
         }
 
@@ -103,17 +103,17 @@ class DB extends Database
         return $this;
     }
 
-    protected function storeCache(string|QueryWithParams $query, ResultInterface $result): CachedResult
+    protected function storeCache(string|Statement $query, ResultInterface $result): CachedResult
     {
         $cachedResult = CachedResult::fromInterface($result);
 
-        ($this->storeCache)($query instanceof QueryWithParams ? $query->toSql($this->dialect) : $query, $cachedResult);
+        ($this->storeCache)($query instanceof Statement ? $query->toSql($this->dialect) : $query, $cachedResult);
 
         return $cachedResult;
     }
 
-    protected function retrieveCache(string|QueryWithParams $query): ?CachedResult
+    protected function retrieveCache(string|Statement $query): ?CachedResult
     {
-        return ($this->retrieveCache)($query instanceof QueryWithParams ? $query->toSql($this->dialect) : $query);
+        return ($this->retrieveCache)($query instanceof Statement ? $query->toSql($this->dialect) : $query);
     }
 }
