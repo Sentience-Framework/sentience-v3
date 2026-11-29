@@ -84,7 +84,7 @@ class Database implements DatabaseInterface
     {
         return count($statement->params) > 0
             ? $this->adapter->statement($this->dialect, $statement, $emulatePrepare)
-            : $this->adapter->query($statement->query);
+            : $this->adapter->query($statement->statement);
     }
 
     public function beginTransaction(?string $name = null): void

@@ -25,7 +25,7 @@ abstract class Query implements QueryInterface
 
     public function toSql(): string|array
     {
-        return $this->toStatement()->toSql($this->dialect);
+        return $this->toStatement()->rawSql($this->dialect);
     }
 
     public function execute(bool $emulatePrepare = false): mixed

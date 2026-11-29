@@ -311,9 +311,9 @@ class PDOAdapter extends AdapterAbstract
                 $this->enableEmulatePrepares();
             }
 
-            $pdoStatement = $this->pdo->prepare($statement->query);
+            $pdoStatement = $this->pdo->prepare($statement->statement);
         } catch (Throwable $exception) {
-            $this->debug(fn (): string => $statement->toSql($dialect), $start, $exception);
+            $this->debug(fn (): string => $statement->rawSql($dialect), $start, $exception);
 
             throw $exception;
         } finally {
@@ -344,7 +344,7 @@ class PDOAdapter extends AdapterAbstract
         try {
             $pdoStatement->execute();
         } catch (Throwable $exception) {
-            $this->debug(fn (): string => $statement->toSql($dialect), $start, $exception);
+            $this->debug(fn (): string => $statement->rawSql($dialect), $start, $exception);
 
             throw $exception;
         } finally {
@@ -353,7 +353,7 @@ class PDOAdapter extends AdapterAbstract
             }
         }
 
-        $this->debug(fn (): string => $statement->toSql($dialect), $start);
+        $this->debug(fn (): string => $statement->rawSql($dialect), $start);
 
         return new PDOResult($pdoStatement);
     }

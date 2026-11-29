@@ -1135,7 +1135,7 @@ class SQLDialect extends DialectAbstract
 
         return sprintf(
             $parentheses ? '(%s)' : '%s',
-            $statement->query
+            $statement->statement
         );
     }
 
