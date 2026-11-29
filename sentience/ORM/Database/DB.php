@@ -107,13 +107,13 @@ class DB extends Database
     {
         $cachedResult = CachedResult::fromInterface($result);
 
-        ($this->storeCache)($query instanceof Statement ? $query->toSql($this->dialect) : $query, $cachedResult);
+        ($this->storeCache)($query instanceof Statement ? $query->rawSql($this->dialect) : $query, $cachedResult);
 
         return $cachedResult;
     }
 
     protected function retrieveCache(string|Statement $query): ?CachedResult
     {
-        return ($this->retrieveCache)($query instanceof Statement ? $query->toSql($this->dialect) : $query);
+        return ($this->retrieveCache)($query instanceof Statement ? $query->rawSql($this->dialect) : $query);
     }
 }
